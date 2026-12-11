@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "CloudRead",
+  "version": "1.1.0",
+  "description": "Read web pages and selected text aloud using your own Google Cloud Text-to-Speech API key, all Google Cloud voice packs, and a strict free-tier monthly quota guard.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cloudread@local.dev",
+      "strict_min_version": "121.0"
+    }
+  },
+  "icons": {
+    "16": "icons/icon.svg",
+    "32": "icons/icon.svg",
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://texttospeech.googleapis.com/*"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "CloudRead \u2014 Read Aloud",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon.svg",
+      "32": "icons/icon.svg",
+      "48": "icons/icon.svg"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "toggle-play": {
+      "suggested_key": {
+        "default": "Alt+P"
+      },
+      "description": "Play or pause CloudRead"
+    },
+    "stop": {
+      "suggested_key": {
+        "default": "Alt+O"
+      },
+      "description": "Stop CloudRead"
+    },
+    "rewind": {
+      "suggested_key": {
+        "default": "Alt+Comma"
+      },
+      "description": "Previous sentence"
+    },
+    "forward": {
+      "suggested_key": {
+        "default": "Alt+Period"
+      },
+      "description": "Next sentence"
+    }
+  }
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudRead Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="header-brand">
+        <img src="icons/icon.svg" alt="" class="logo">
+        <div>
+          <h1>CloudRead Settings</h1>
+          <p class="subtitle">Google Cloud Text-to-Speech API configuration, monthly free-tier quota guard, and voice browser</p>
+        </div>
+      </div>
+      <div id="saveToast" class="save-toast hidden" role="status">Saved</div>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Google Cloud API Key</h2>
+        <span id="voicesMeta" class="meta-text">No voices cached yet</span>
+      </div>
+      <p class="card-desc">
+        Your API key is stored locally in Firefox (<code>browser.storage.local</code>) and sent strictly to
+        <code>texttospeech.googleapis.com</code>.
+      </p>
+
+      <div class="api-row">
+        <div class="input-group">
+          <input
+            id="apiKeyInput"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="AIzaSy..."
+            aria-label="Google Cloud API Key"
+          >
+          <button id="toggleKeyBtn" type="button" class="btn btn-secondary">Show</button>
+        </div>
+        <button id="testKeyBtn" type="button" class="btn btn-primary">Test Key &amp; Load Voices</button>
+        <button id="refreshVoicesBtn" type="button" class="btn btn-secondary">Refresh Voices</button>
+      </div>
+
+      <div id="apiStatus" class="status-box hidden" role="status"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Monthly Free-Tier Character Quota Guard</h2>
+        <span id="quotaMonthBadge" class="meta-text">Billing cycle: &mdash;</span>
+      </div>
+      <p class="card-desc">
+        Tracks monthly synthesis usage conservatively (<code>max(chars, UTF-8 bytes)</code>) across Google Cloud's shared SKU buckets,
+        including background prefetching and voice previews. Resets automatically on the 1st of each month (UTC).
+      </p>
+
+      <div class="quota-global-controls">
+        <label class="checkbox-row">
+          <input id="hardStopCheckbox" type="checkbox" checked>
+          <span><strong>Hard Stop Enabled</strong> &mdash; block API calls before exceeding each bucket's safety cap (recommended)</span>
+        </label>
+
+        <div class="cutoff-control">
+          <label for="safetyCutoffInput"><strong>Safety Cutoff:</strong></label>
+          <input id="safetyCutoffInput" type="number" min="10" max="100" step="1" value="95">
+          <span>% of monthly limit</span>
+        </div>
+      </div>
+
+      <div class="quota-table-wrap">
+        <table class="quota-table">
+          <thead>
+            <tr>
+              <th>Voice Tier / Billing Bucket</th>
+              <th>Monthly Usage &amp; Safety Cap</th>
+              <th>Monthly Limit (chars)</th>
+              <th>Manual Offset / Console Sync</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="quotaTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="quota-footer-actions">
+        <button id="restoreDefaultLimitsBtn" type="button" class="btn btn-secondary btn-sm">Restore Default Free Limits</button>
+        <button id="resetAllQuotaBtn" type="button" class="btn btn-danger btn-sm">Reset All Monthly Counters</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Default Playback Settings</h2>
+        <span id="activeVoiceSummary" class="meta-text">Selected voice: None</span>
+      </div>
+
+      <div class="defaults-grid">
+        <div class="field">
+          <div class="field-label">
+            <label for="defaultSpeed">Default Speed</label>
+            <span id="defaultSpeedVal" class="field-value">1.00x</span>
+          </div>
+          <input id="defaultSpeed" type="range" min="0.5" max="2.5" step="0.05" value="1.0">
+        </div>
+
+        <div class="field">
+          <div class="field-label">
+            <label for="defaultPitch">Default Pitch</label>
+            <span id="defaultPitchVal" class="field-value">0.0</span>
+          </div>
+          <input id="defaultPitch" type="range" min="-10" max="10" step="0.5" value="0">
+          <small class="field-hint">Automatically omitted for Chirp 3 HD, Chirp HD, Journey, and Studio voices.</small>
+        </div>
+
+        <div class="field">
+          <div class="field-label">
+            <label for="defaultVolume">Default Volume</label>
+            <span id="defaultVolumeVal" class="field-value">100%</span>
+          </div>
+          <input id="defaultVolume" type="range" min="0" max="1" step="0.05" value="1.0">
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input id="autoStartCheckbox" type="checkbox" checked>
+        <span>Auto-start reading the active page when clicking the CloudRead toolbar icon</span>
+      </label>
+
+      <div class="shortcuts-box">
+        <strong>Keyboard Shortcuts:</strong>
+        <span><code>Alt+P</code> Play/Pause</span>
+        <span><code>Alt+O</code> Stop</span>
+        <span><code>Alt+,</code> Previous sentence</span>
+        <span><code>Alt+.</code> Next sentence</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Google Cloud Voice Browser</h2>
+        <span id="voiceCountLabel" class="meta-text">0 voices shown</span>
+      </div>
+
+      <div class="filters-bar">
+        <input
+          id="voiceSearch"
+          type="search"
+          placeholder="Search voice name, language, or tier&hellip;"
+          aria-label="Search voices"
+        >
+        <select id="languageFilter" aria-label="Filter by language">
+          <option value="ALL">All Languages</option>
+        </select>
+        <select id="tierFilter" aria-label="Filter by voice tier">
+          <option value="ALL">All Tiers</option>
+          <option value="Chirp 3 HD">Chirp 3 HD</option>
+          <option value="Studio">Studio</option>
+          <option value="Neural2">Neural2</option>
+          <option value="WaveNet">WaveNet</option>
+          <option value="Standard">Standard</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="genderFilter" aria-label="Filter by gender">
+          <option value="ALL">All Genders</option>
+          <option value="FEMALE">Female</option>
+          <option value="MALE">Male</option>
+          <option value="NEUTRAL">Neutral</option>
+        </select>
+        <label class="fav-toggle">
+          <input id="favoritesOnlyFilter" type="checkbox">
+          <span>&#9733; Favorites only</span>
+        </label>
+      </div>
+
+      <div id="previewError" class="status-box status-error hidden" role="alert"></div>
+
+      <div id="voiceList" class="voice-list">
+        <div class="empty-voices">
+          Enter your Google Cloud API key above and click <strong>Test Key &amp; Load Voices</strong> to browse all available Google Cloud voices.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
