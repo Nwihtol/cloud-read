@@ -8,7 +8,7 @@ CloudRead is a Manifest V3 Firefox extension that reads web pages and highlighte
 - **Monthly Free-Tier Quota Guard:** Conservatively tracks usage (`max(chars, UTF-8 bytes)`) across Google Cloud's shared SKU billing buckets (Standard/WaveNet, Neural2/Polyglot, Chirp 3 HD, Studio, and Paid-Only), with a configurable safety cutoff (default 95%), Hard Stop protection, 80% desktop warning notifications, manual Console sync, and automatic UTC monthly resets.
 - **Smart Content Extraction:** Automatically isolates main article content while filtering out navigation bars, headers, footers, sidebars, and ads—or reads only your highlighted selection.
 - **Full Google Cloud Voice Browser:** Search and filter all available Google Cloud voices by language, tier (Chirp 3 HD, Studio, Neural2, WaveNet, Standard), gender, and favorites, with built-in audio previews.
-- **Smooth Playback & Controls:** Native MV3 background playback with 2-chunk lookahead prefetching, interactive clickable transcript, live speed/volume/pitch controls, right-click context menus, and keyboard shortcuts.
+- **Smooth Playback & Controls:** Native MV3 background playback with 2-chunk lookahead prefetching, interactive clickable transcript, live speed and volume controls, right-click context menus, and keyboard shortcuts.
 
 ## Keyboard Shortcuts
 
@@ -44,6 +44,10 @@ CloudRead is a Manifest V3 Firefox extension that reads web pages and highlighte
 - `quota.js` — Serialized monthly quota reservation, refund, and Hard Stop guard
 - `popup.html` / `popup.js` / `popup.css` — Toolbar player UI, live transcript, and quota meter
 - `options.html` / `options.js` / `options.css` — API key setup, quota management table, and voice browser
+
+## Known Issues
+
+- **Pitch Slider:** The pitch adjustment slider is currently not working as intended and is planned to be fixed in a future update. *(Note: Google Cloud TTS also natively disables pitch adjustments for certain voice tiers such as Chirp 3 HD, Studio, and Journey.)*
 
 ## Development Note
 
